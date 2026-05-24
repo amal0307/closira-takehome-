@@ -1,0 +1,26 @@
+[
+    {
+        "id": "enq_008m3n7o9p1q",
+        "customer_name": "Anya Volkov",
+        "channel": "email",
+        "reason": "Repeat complaint with public review threat — high priority.",
+        "urgency": "high",
+        "received_at": "2026-05-23T07:02:00Z"
+    },
+    {
+        "id": "enq_003c9f4e7d2a",
+        "customer_name": "Priya Sharma",
+        "channel": "whatsapp",
+        "reason": "Customer explicitly requested a manager after refund complaint.",
+        "urgency": "high",
+        "received_at": "2026-05-23T07:21:00Z"
+    },
+    {
+        "id": "enq_005e2a6b9d3c",
+        "customer_name": "Marcus Johnson",
+        "channel": "email",
+        "reason": "No matching SOP found — needs human review.",
+        "urgency": "medium",
+        "received_at": "2026-05-23T05:30:00Z"
+    }
+]

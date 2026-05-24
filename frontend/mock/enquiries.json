@@ -1,0 +1,435 @@
+[
+    {
+        "id": "enq_001a3f2c1b8e",
+        "tenant_id": "tenant_demo",
+        "customer_name": "Sarah Martinez",
+        "channel": "whatsapp",
+        "status": "qualified",
+        "initial_message": "Hi! I'd like to book a table for 4 this Saturday at 7pm — is that available?",
+        "matched_sop_key": "booking_enquiry",
+        "matched_sop_label": "Booking / Reservation Enquiry",
+        "suggested_response": "Hi Sarah, thanks for reaching out! I'd be happy to help with your booking. Could you confirm the date, time, and party size so I can check availability?",
+        "escalation_reason": null,
+        "created_at": "2026-05-23T09:14:00Z",
+        "updated_at": "2026-05-23T09:14:42Z",
+        "messages": [
+            {
+                "id": "msg_001a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "Hi! I'd like to book a table for 4 this Saturday at 7pm — is that available?",
+                "created_at": "2026-05-23T09:14:00Z"
+            },
+            {
+                "id": "msg_001b",
+                "direction": "outbound",
+                "sender": "ai",
+                "content": "Hi Sarah, thanks for reaching out! I'd be happy to help with your booking. Could you confirm the date, time, and party size so I can check availability?",
+                "created_at": "2026-05-23T09:14:42Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_001a",
+                "event_type": "created",
+                "description": "Enquiry created via whatsapp",
+                "meta": {
+                    "channel": "whatsapp"
+                },
+                "created_at": "2026-05-23T09:14:00Z"
+            },
+            {
+                "id": "evt_001b",
+                "event_type": "sop_matched",
+                "description": "Matched SOP: Booking / Reservation Enquiry",
+                "meta": {
+                    "sop_key": "booking_enquiry"
+                },
+                "created_at": "2026-05-23T09:14:42Z"
+            }
+        ],
+        "follow_ups": []
+    },
+    {
+        "id": "enq_002b7d3e9a1f",
+        "tenant_id": "tenant_demo",
+        "customer_name": "James Lee",
+        "channel": "email",
+        "status": "qualified",
+        "initial_message": "Could you send me the pricing for your deluxe package? Looking for a quote for a corporate event of about 40 people.",
+        "matched_sop_key": "pricing_question",
+        "matched_sop_label": "Pricing Question",
+        "suggested_response": "Hi James, happy to share pricing details! Our standard rates are on our website, and I can send a tailored quote if you let me know what you're looking for.",
+        "escalation_reason": null,
+        "created_at": "2026-05-23T08:42:00Z",
+        "updated_at": "2026-05-23T08:42:31Z",
+        "messages": [
+            {
+                "id": "msg_002a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "Could you send me the pricing for your deluxe package? Looking for a quote for a corporate event of about 40 people.",
+                "created_at": "2026-05-23T08:42:00Z"
+            },
+            {
+                "id": "msg_002b",
+                "direction": "outbound",
+                "sender": "ai",
+                "content": "Hi James, happy to share pricing details! Our standard rates are on our website, and I can send a tailored quote if you let me know what you're looking for.",
+                "created_at": "2026-05-23T08:42:31Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_002a",
+                "event_type": "created",
+                "description": "Enquiry created via email",
+                "meta": {
+                    "channel": "email"
+                },
+                "created_at": "2026-05-23T08:42:00Z"
+            },
+            {
+                "id": "evt_002b",
+                "event_type": "sop_matched",
+                "description": "Matched SOP: Pricing Question",
+                "meta": {
+                    "sop_key": "pricing_question"
+                },
+                "created_at": "2026-05-23T08:42:31Z"
+            }
+        ],
+        "follow_ups": [
+            {
+                "id": "fup_002a",
+                "enquiry_id": "enq_002b7d3e9a1f",
+                "scheduled_for": "2026-05-23T18:00:00Z",
+                "message_template": "Hi {customer_name}, just following up on the corporate event quote — let me know if you have any questions!",
+                "status": "pending",
+                "created_at": "2026-05-23T08:43:00Z"
+            }
+        ]
+    },
+    {
+        "id": "enq_003c9f4e7d2a",
+        "tenant_id": "tenant_demo",
+        "customer_name": "Priya Sharma",
+        "channel": "whatsapp",
+        "status": "escalated",
+        "initial_message": "I'm really disappointed with my last order — the quality was awful and I want a refund. Can I speak to a manager please?",
+        "matched_sop_key": "complaint",
+        "matched_sop_label": "Complaint / Negative Feedback",
+        "suggested_response": "Hi Priya, I'm really sorry to hear about your experience. I've escalated this to our manager who will reach out personally within the next few hours.",
+        "escalation_reason": "Customer explicitly requested a manager after refund complaint.",
+        "created_at": "2026-05-23T07:21:00Z",
+        "updated_at": "2026-05-23T07:25:14Z",
+        "messages": [
+            {
+                "id": "msg_003a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "I'm really disappointed with my last order — the quality was awful and I want a refund. Can I speak to a manager please?",
+                "created_at": "2026-05-23T07:21:00Z"
+            },
+            {
+                "id": "msg_003b",
+                "direction": "outbound",
+                "sender": "ai",
+                "content": "Hi Priya, I'm really sorry to hear about your experience. I've escalated this to our manager who will reach out personally within the next few hours.",
+                "created_at": "2026-05-23T07:21:38Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_003a",
+                "event_type": "created",
+                "description": "Enquiry created via whatsapp",
+                "meta": {
+                    "channel": "whatsapp"
+                },
+                "created_at": "2026-05-23T07:21:00Z"
+            },
+            {
+                "id": "evt_003b",
+                "event_type": "sop_matched",
+                "description": "Matched SOP: Complaint / Negative Feedback",
+                "meta": {
+                    "sop_key": "complaint"
+                },
+                "created_at": "2026-05-23T07:21:38Z"
+            },
+            {
+                "id": "evt_003c",
+                "event_type": "escalated",
+                "description": "Escalated to human agent: Customer explicitly requested a manager after refund complaint.",
+                "meta": {
+                    "reason": "manager_request",
+                    "trigger": "manual"
+                },
+                "created_at": "2026-05-23T07:25:14Z"
+            }
+        ],
+        "follow_ups": []
+    },
+    {
+        "id": "enq_004d5e8c2f1b",
+        "tenant_id": "tenant_demo",
+        "customer_name": "Alex Chen",
+        "channel": "call",
+        "status": "qualified",
+        "initial_message": "Hi, are you open right now? What time do you close today?",
+        "matched_sop_key": "after_hours",
+        "matched_sop_label": "After-Hours Message",
+        "suggested_response": "Hi Alex, thanks for getting in touch! Our team typically responds between 9am and 7pm. I've logged your message and someone will reply first thing during business hours.",
+        "escalation_reason": null,
+        "created_at": "2026-05-23T06:55:00Z",
+        "updated_at": "2026-05-23T06:55:18Z",
+        "messages": [
+            {
+                "id": "msg_004a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "Hi, are you open right now? What time do you close today?",
+                "created_at": "2026-05-23T06:55:00Z"
+            },
+            {
+                "id": "msg_004b",
+                "direction": "outbound",
+                "sender": "ai",
+                "content": "Hi Alex, thanks for getting in touch! Our team typically responds between 9am and 7pm. I've logged your message and someone will reply first thing during business hours.",
+                "created_at": "2026-05-23T06:55:18Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_004a",
+                "event_type": "created",
+                "description": "Enquiry created via call",
+                "meta": {
+                    "channel": "call"
+                },
+                "created_at": "2026-05-23T06:55:00Z"
+            },
+            {
+                "id": "evt_004b",
+                "event_type": "sop_matched",
+                "description": "Matched SOP: After-Hours Message",
+                "meta": {
+                    "sop_key": "after_hours"
+                },
+                "created_at": "2026-05-23T06:55:18Z"
+            }
+        ],
+        "follow_ups": []
+    },
+    {
+        "id": "enq_005e2a6b9d3c",
+        "tenant_id": "tenant_demo",
+        "customer_name": "Marcus Johnson",
+        "channel": "email",
+        "status": "escalated",
+        "initial_message": "Hey, I need to discuss something specific about a private event. Can someone call me back?",
+        "matched_sop_key": null,
+        "matched_sop_label": null,
+        "suggested_response": null,
+        "escalation_reason": "No matching SOP found for inbound message — routed to human agent for review.",
+        "created_at": "2026-05-23T05:30:00Z",
+        "updated_at": "2026-05-23T05:30:45Z",
+        "messages": [
+            {
+                "id": "msg_005a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "Hey, I need to discuss something specific about a private event. Can someone call me back?",
+                "created_at": "2026-05-23T05:30:00Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_005a",
+                "event_type": "created",
+                "description": "Enquiry created via email",
+                "meta": {
+                    "channel": "email"
+                },
+                "created_at": "2026-05-23T05:30:00Z"
+            },
+            {
+                "id": "evt_005b",
+                "event_type": "escalated",
+                "description": "Auto-escalated: no SOP match",
+                "meta": {
+                    "trigger": "auto",
+                    "reason": "no_sop_match"
+                },
+                "created_at": "2026-05-23T05:30:45Z"
+            }
+        ],
+        "follow_ups": []
+    },
+    {
+        "id": "enq_006f1c4d8a7e",
+        "tenant_id": "tenant_demo",
+        "customer_name": "Linda Park",
+        "channel": "whatsapp",
+        "status": "new",
+        "initial_message": "Hi, do you have availability for a small dinner party next Friday?",
+        "matched_sop_key": null,
+        "matched_sop_label": null,
+        "suggested_response": null,
+        "escalation_reason": null,
+        "created_at": "2026-05-23T09:48:00Z",
+        "updated_at": "2026-05-23T09:48:00Z",
+        "messages": [
+            {
+                "id": "msg_006a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "Hi, do you have availability for a small dinner party next Friday?",
+                "created_at": "2026-05-23T09:48:00Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_006a",
+                "event_type": "created",
+                "description": "Enquiry created via whatsapp",
+                "meta": {
+                    "channel": "whatsapp"
+                },
+                "created_at": "2026-05-23T09:48:00Z"
+            }
+        ],
+        "follow_ups": []
+    },
+    {
+        "id": "enq_007g8h2i5j6k",
+        "tenant_id": "tenant_demo",
+        "customer_name": "Carlos Reyes",
+        "channel": "call",
+        "status": "qualified",
+        "initial_message": "I'm having trouble — the booking I made last week isn't showing up in my confirmation email. Can someone help?",
+        "matched_sop_key": "support_request",
+        "matched_sop_label": "Support / Technical Request",
+        "suggested_response": "Hi Carlos, sorry you're running into an issue. Could you share a quick description of what's happening (and a screenshot if possible)? We'll get this sorted as quickly as we can.",
+        "escalation_reason": null,
+        "created_at": "2026-05-23T08:10:00Z",
+        "updated_at": "2026-05-23T08:10:27Z",
+        "messages": [
+            {
+                "id": "msg_007a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "I'm having trouble — the booking I made last week isn't showing up in my confirmation email. Can someone help?",
+                "created_at": "2026-05-23T08:10:00Z"
+            },
+            {
+                "id": "msg_007b",
+                "direction": "outbound",
+                "sender": "ai",
+                "content": "Hi Carlos, sorry you're running into an issue. Could you share a quick description of what's happening (and a screenshot if possible)? We'll get this sorted as quickly as we can.",
+                "created_at": "2026-05-23T08:10:27Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_007a",
+                "event_type": "created",
+                "description": "Enquiry created via call",
+                "meta": {
+                    "channel": "call"
+                },
+                "created_at": "2026-05-23T08:10:00Z"
+            },
+            {
+                "id": "evt_007b",
+                "event_type": "sop_matched",
+                "description": "Matched SOP: Support / Technical Request",
+                "meta": {
+                    "sop_key": "support_request"
+                },
+                "created_at": "2026-05-23T08:10:27Z"
+            },
+            {
+                "id": "evt_007c",
+                "event_type": "follow_up_scheduled",
+                "description": "Follow-up scheduled for 2026-05-23T14:00:00Z",
+                "meta": {
+                    "delay_minutes": 360
+                },
+                "created_at": "2026-05-23T08:11:00Z"
+            }
+        ],
+        "follow_ups": [
+            {
+                "id": "fup_007a",
+                "enquiry_id": "enq_007g8h2i5j6k",
+                "scheduled_for": "2026-05-23T14:00:00Z",
+                "message_template": "Hi {customer_name}, just checking in — did the team get back to you about the missing confirmation?",
+                "status": "pending",
+                "created_at": "2026-05-23T08:11:00Z"
+            }
+        ]
+    },
+    {
+        "id": "enq_008m3n7o9p1q",
+        "tenant_id": "tenant_demo",
+        "customer_name": "Anya Volkov",
+        "channel": "email",
+        "status": "escalated",
+        "initial_message": "This is the third time I'm reaching out and nobody has responded. I'm furious. I want a full refund and I'm leaving a public review unless this is resolved today.",
+        "matched_sop_key": "complaint",
+        "matched_sop_label": "Complaint / Negative Feedback",
+        "suggested_response": "Hi Anya, I'm really sorry to hear about your experience. I've escalated this to our manager who will reach out personally within the next few hours.",
+        "escalation_reason": "Repeat complaint with public review threat — high priority.",
+        "created_at": "2026-05-23T07:02:00Z",
+        "updated_at": "2026-05-23T07:05:30Z",
+        "messages": [
+            {
+                "id": "msg_008a",
+                "direction": "inbound",
+                "sender": "customer",
+                "content": "This is the third time I'm reaching out and nobody has responded. I'm furious. I want a full refund and I'm leaving a public review unless this is resolved today.",
+                "created_at": "2026-05-23T07:02:00Z"
+            },
+            {
+                "id": "msg_008b",
+                "direction": "outbound",
+                "sender": "ai",
+                "content": "Hi Anya, I'm really sorry to hear about your experience. I've escalated this to our manager who will reach out personally within the next few hours.",
+                "created_at": "2026-05-23T07:02:33Z"
+            }
+        ],
+        "events": [
+            {
+                "id": "evt_008a",
+                "event_type": "created",
+                "description": "Enquiry created via email",
+                "meta": {
+                    "channel": "email"
+                },
+                "created_at": "2026-05-23T07:02:00Z"
+            },
+            {
+                "id": "evt_008b",
+                "event_type": "sop_matched",
+                "description": "Matched SOP: Complaint / Negative Feedback",
+                "meta": {
+                    "sop_key": "complaint"
+                },
+                "created_at": "2026-05-23T07:02:33Z"
+            },
+            {
+                "id": "evt_008c",
+                "event_type": "escalated",
+                "description": "Escalated to human agent: Repeat complaint with public review threat",
+                "meta": {
+                    "reason": "repeat_complaint_review_threat",
+                    "trigger": "manual"
+                },
+                "created_at": "2026-05-23T07:05:30Z"
+            }
+        ],
+        "follow_ups": []
+    }
+]

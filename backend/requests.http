@@ -1,0 +1,105 @@
+### Health check
+GET http://localhost:8000/health
+
+###
+
+### Create enquiry — booking SOP match expected
+POST http://localhost:8000/enquiry
+Content-Type: application/json
+
+{
+  "customer_name": "Sarah Martinez",
+  "channel": "whatsapp",
+  "message": "Hi, I would like to book a table for 4 this Saturday at 7pm"
+}
+
+###
+
+### Create enquiry — pricing SOP match expected
+POST http://localhost:8000/enquiry
+Content-Type: application/json
+
+{
+  "customer_name": "James Lee",
+  "channel": "email",
+  "message": "What is the price for the deluxe package? Can you send a quote?"
+}
+
+###
+
+### Create enquiry — complaint SOP match expected
+POST http://localhost:8000/enquiry
+Content-Type: application/json
+
+{
+  "customer_name": "Priya Sharma",
+  "channel": "whatsapp",
+  "message": "I am really disappointed with my last order — I want a refund and to speak to a manager"
+}
+
+###
+
+### Create enquiry — after-hours SOP match expected
+POST http://localhost:8000/enquiry
+Content-Type: application/json
+
+{
+  "customer_name": "Alex Chen",
+  "channel": "call",
+  "message": "Hi, are you open right now? What time do you close today?"
+}
+
+###
+
+### Create enquiry — no SOP match, auto-escalates
+POST http://localhost:8000/enquiry
+Content-Type: application/json
+
+{
+  "customer_name": "Test User",
+  "channel": "email",
+  "message": "xyzqwerty completely random message nothing matches lorem"
+}
+
+###
+
+### Get enquiry history — REPLACE the id below with one from the create responses above
+GET http://localhost:8000/enquiry/enq_REPLACE_ME/history
+
+###
+
+### Schedule a follow-up
+POST http://localhost:8000/enquiry/enq_REPLACE_ME/followup
+Content-Type: application/json
+
+{
+  "delay_minutes": 60,
+  "message_template": "Hi {customer_name}, just checking in on your enquiry — happy to help if you have more questions!"
+}
+
+###
+
+### Manually escalate to human agent
+POST http://localhost:8000/enquiry/enq_REPLACE_ME/escalate
+Content-Type: application/json
+
+{
+  "reason": "Customer explicitly requested a human manager"
+}
+
+###
+
+### Validation error example — invalid channel
+POST http://localhost:8000/enquiry
+Content-Type: application/json
+
+{
+  "customer_name": "Test",
+  "channel": "fax",
+  "message": "Testing validation"
+}
+
+###
+
+### 404 example — unknown enquiry id
+GET http://localhost:8000/enquiry/enq_doesnotexist/history

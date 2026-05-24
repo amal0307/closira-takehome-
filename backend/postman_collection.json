@@ -1,0 +1,312 @@
+{
+    "info": {
+        "_postman_id": "closira-api-collection",
+        "name": "Closira API",
+        "description": "REST API + async worker for Closira's inbound customer enquiry pipeline.\n\nBase URL stored as a collection variable. Update `enquiryId` after running a Create request.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:8000"
+        },
+        {
+            "key": "enquiryId",
+            "value": "enq_paste_id_here"
+        }
+    ],
+    "item": [
+        {
+            "name": "Meta",
+            "item": [
+                {
+                    "name": "Health check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/health",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Root",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                ""
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Enquiry — Create (one per SOP)",
+            "item": [
+                {
+                    "name": "Create — booking match",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Sarah Martinez\",\n  \"channel\": \"whatsapp\",\n  \"message\": \"Hi, I would like to book a table for 4 this Saturday at 7pm\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Create — pricing match",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"James Lee\",\n  \"channel\": \"email\",\n  \"message\": \"What is the price for the deluxe package? Can you send a quote?\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Create — complaint match",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Priya Sharma\",\n  \"channel\": \"whatsapp\",\n  \"message\": \"I am really disappointed — I want a refund and to speak to a manager\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Create — after-hours match",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Alex Chen\",\n  \"channel\": \"call\",\n  \"message\": \"Are you open right now? What time do you close today?\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Create — no match (auto-escalates)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Test User\",\n  \"channel\": \"email\",\n  \"message\": \"xyzqwerty random message nothing matches\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Enquiry — Lifecycle",
+            "item": [
+                {
+                    "name": "Get history",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry/{{enquiryId}}/history",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry",
+                                "{{enquiryId}}",
+                                "history"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Schedule follow-up",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry/{{enquiryId}}/followup",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry",
+                                "{{enquiryId}}",
+                                "followup"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"delay_minutes\": 60,\n  \"message_template\": \"Hi {customer_name}, just checking in on your enquiry!\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Escalate",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry/{{enquiryId}}/escalate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry",
+                                "{{enquiryId}}",
+                                "escalate"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"reason\": \"Customer requested a human manager\"\n}"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Error cases",
+            "item": [
+                {
+                    "name": "422 — invalid channel",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"customer_name\": \"Test\",\n  \"channel\": \"fax\",\n  \"message\": \"Testing validation\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "404 — unknown enquiry id",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enquiry/enq_doesnotexist/history",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enquiry",
+                                "enq_doesnotexist",
+                                "history"
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
